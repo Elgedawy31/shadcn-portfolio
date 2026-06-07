@@ -1,4 +1,4 @@
-import { BracketsCurly, Car, Leaf, Scissors } from "@phosphor-icons/react"
+import { BracketsCurly, Car, Leaf, ShoppingBag } from "@phosphor-icons/react"
 import type { Icon } from "@phosphor-icons/react"
 
 export type ProjectEntry = {
@@ -44,30 +44,31 @@ export const projectEntries: readonly ProjectEntry[] = [
     Icon: Car,
   },
   {
-    title: "CladCut",
-    category: "Cladding Fabrication Software",
+    title: "Luxe",
+    category: "Luxury E-commerce Platform",
     status: "Live",
     summary:
-      "Fast software for preparing cladding fabrication drawings with cleaner workflows, fewer errors, and better productivity.",
+      "A premium e-commerce experience for curated luxury collections, product discovery, wishlist flows, cart actions, and concierge content.",
     impact:
-      "Reduces drawing preparation time by 85% while improving fabrication accuracy for cladding teams.",
-    liveUrl: "https://clad-cut.vercel.app/",
-    imageSrc: "/projects/cladcut-showcase.png",
-    imageAlt: "CladCut cladding fabrication software screenshot",
+      "Transforms a fashion storefront into a polished shopping journey with editorial collection pages and conversion-focused product cards.",
+    liveUrl: "https://luxe-theta-six.vercel.app/",
+    imageSrc: "/projects/luxe-showcase.png",
+    imageAlt: "Luxe luxury e-commerce platform screenshot",
     tags: [
       "Next.js",
       "TypeScript",
-      "shadcn/ui",
-      "Architecture",
-      "Design patterns",
+      "Tailwind CSS",
+      "E-commerce",
+      "Cloudinary",
+      "Multilingual",
     ],
     highlights: [
-      "Built a focused drawing-preparation workflow for cladding fabrication teams.",
-      "Used Next.js, TypeScript, and shadcn/ui to keep the interface fast, structured, and maintainable.",
-      "Applied architecture and design patterns for scalable product growth and cleaner feature delivery.",
-      "Developed by DomApp with Dlalat as the exclusive agent.",
+      "Built a polished storefront with hero campaigns, curated collection sections, and featured product merchandising.",
+      "Implemented shopping interactions including product cards, wishlist actions, cart entry points, and account navigation.",
+      "Integrated Cloudinary-hosted visual content for crisp luxury imagery and fast storefront presentation.",
+      "Structured the experience for multilingual browsing with concierge, contact, and brand-story pages.",
     ],
-    Icon: Scissors,
+    Icon: ShoppingBag,
   },
   {
     title: "Alomera",

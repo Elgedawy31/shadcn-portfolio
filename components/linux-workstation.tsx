@@ -58,9 +58,9 @@ const directories: Record<string, string[]> = {
     "projects",
     "stack",
   ],
-  "/home/mohamed/projects": ["auto-power", "cladcut", "alomera", "fofodio"],
+  "/home/mohamed/projects": ["auto-power", "luxe", "alomera", "fofodio"],
   "/home/mohamed/projects/auto-power": ["README.md", "stack.txt"],
-  "/home/mohamed/projects/cladcut": ["README.md", "stack.txt"],
+  "/home/mohamed/projects/luxe": ["README.md", "stack.txt"],
   "/home/mohamed/projects/alomera": ["README.md", "stack.txt"],
   "/home/mohamed/projects/fofodio": ["README.md", "stack.txt"],
   "/home/mohamed/stack": ["frontend.txt", "backend.txt", "devops.txt"],
@@ -78,12 +78,12 @@ const files: Record<string, string[]> = {
   "/home/mohamed/projects/auto-power/stack.txt": [
     "Next.js, TypeScript, shadcn/ui, CRM, CI/CD",
   ],
-  "/home/mohamed/projects/cladcut/README.md": [
-    "CladCut",
-    "Cladding fabrication software that reduces drawing preparation time by 85%.",
+  "/home/mohamed/projects/luxe/README.md": [
+    "Luxe",
+    "Premium e-commerce storefront for curated luxury collections and product discovery.",
   ],
-  "/home/mohamed/projects/cladcut/stack.txt": [
-    "Next.js, TypeScript, shadcn/ui, architecture, design patterns",
+  "/home/mohamed/projects/luxe/stack.txt": [
+    "Next.js, TypeScript, Tailwind CSS, e-commerce, Cloudinary, multilingual",
   ],
   "/home/mohamed/projects/alomera/README.md": [
     "Alomera",
