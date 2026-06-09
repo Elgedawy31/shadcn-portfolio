@@ -7,17 +7,17 @@ import { motion, type Variants } from "framer-motion"
 import { useSplashReady } from "@/components/splash-ready"
 
 const profileFacts = [
-  ["role", "Full Stack Engineer"],
+  ["role", "Senior Frontend Engineer"],
   ["location", "Egypt / Remote"],
-  ["focus", "performance, SEO, scalable systems"],
+  ["focus", "React, Next.js, performance, scalable UI"],
   ["status", "open to new opportunities"],
 ]
 
 const skillProgress = [
-  ["React / Next.js", "94%"],
-  ["TypeScript", "90%"],
-  ["Node / NestJS", "86%"],
-  ["Docker / CI", "78%"],
+  ["React / Next.js", "95%"],
+  ["TypeScript", "92%"],
+  ["State & Data", "88%"],
+  ["API Integration", "85%"],
 ]
 
 const terminalResponses: Record<string, string[]> = {
@@ -29,23 +29,23 @@ const terminalResponses: Record<string, string[]> = {
   ],
   about: [
     "Mohamed Elgedawy",
-    "Full Stack Engineer building scalable React, Next.js, Node.js, and cloud-ready products.",
+    "Senior Frontend Engineer building scalable React, Next.js, and TypeScript products with REST API integration.",
   ],
   skills: [
-    "React / Next.js: 94%",
-    "TypeScript: 90%",
-    "Node / NestJS: 86%",
-    "Docker / CI: 78%",
+    "React / Next.js: 95%",
+    "TypeScript: 92%",
+    "State & Data: 88%",
+    "API Integration: 85%",
   ],
   contact: [
     "email: mohamedelgedawy40@gmail.com",
-    "linkedin: linkedin.com/in/mohamed-elgedawy-780500242",
+    "linkedin: linkedin.com/in/mohamedelgedawy",
     "github: github.com/Elgedawy31",
   ],
-  resume: ["resume: /mohamed-elgedawy-fullStack.pdf"],
+  resume: ["resume: /mohamed-elgedawy-frontend.pdf"],
   status: [
     "open to new opportunities",
-    "available for frontend, full-stack, and performance-focused product work",
+    "available for senior frontend, React, and performance-focused product work",
   ],
 }
 
@@ -58,12 +58,11 @@ const directories: Record<string, string[]> = {
     "projects",
     "stack",
   ],
-  "/home/mohamed/projects": ["auto-power", "luxe", "alomera", "fofodio"],
+  "/home/mohamed/projects": ["auto-power", "rd-app", "clad-cut"],
   "/home/mohamed/projects/auto-power": ["README.md", "stack.txt"],
-  "/home/mohamed/projects/luxe": ["README.md", "stack.txt"],
-  "/home/mohamed/projects/alomera": ["README.md", "stack.txt"],
-  "/home/mohamed/projects/fofodio": ["README.md", "stack.txt"],
-  "/home/mohamed/stack": ["frontend.txt", "backend.txt", "devops.txt"],
+  "/home/mohamed/projects/rd-app": ["README.md", "stack.txt"],
+  "/home/mohamed/projects/clad-cut": ["README.md", "stack.txt"],
+  "/home/mohamed/stack": ["frontend.txt", "backend.txt", "tooling.txt"],
 }
 
 const files: Record<string, string[]> = {
@@ -73,40 +72,33 @@ const files: Record<string, string[]> = {
   "/home/mohamed/resume.txt": terminalResponses.resume,
   "/home/mohamed/projects/auto-power/README.md": [
     "Auto Power",
-    "Car dealership and CRM platform with listings, APIs, Docker, and CI/CD.",
+    "Car dealership and showcase platform with responsive UI, SEO, and optimized performance.",
   ],
   "/home/mohamed/projects/auto-power/stack.txt": [
-    "Next.js, TypeScript, shadcn/ui, CRM, CI/CD",
+    "Next.js, TypeScript, Tailwind CSS, TanStack Query, Zustand, Zod",
   ],
-  "/home/mohamed/projects/luxe/README.md": [
-    "Luxe",
-    "Premium e-commerce storefront for curated luxury collections and product discovery.",
+  "/home/mohamed/projects/rd-app/README.md": [
+    "RD App",
+    "Insurance management dashboard with secure authentication and agent/customer workflows.",
   ],
-  "/home/mohamed/projects/luxe/stack.txt": [
-    "Next.js, TypeScript, Tailwind CSS, e-commerce, Cloudinary, multilingual",
+  "/home/mohamed/projects/rd-app/stack.txt": [
+    "Next.js, TypeScript, Tailwind CSS, TanStack Query, Zustand, Zod",
   ],
-  "/home/mohamed/projects/alomera/README.md": [
-    "Alomera",
-    "Agriculture e-commerce platform with dashboard operations and deployment foundations.",
+  "/home/mohamed/projects/clad-cut/README.md": [
+    "Clad Cut",
+    "Cladding fabrication and CNC automation platform for industrial engineering workflows.",
   ],
-  "/home/mohamed/projects/alomera/stack.txt": [
-    "Next.js, TypeScript, dashboard, Docker, CI/CD",
-  ],
-  "/home/mohamed/projects/fofodio/README.md": [
-    "Fofodio Platform",
-    "Enterprise ERP/CRM modules with frontend, backend, and deployment workflows.",
-  ],
-  "/home/mohamed/projects/fofodio/stack.txt": [
-    "ERP, CRM, monorepo, module federation, Docker",
+  "/home/mohamed/projects/clad-cut/stack.txt": [
+    "Next.js, TypeScript, Tailwind CSS, TanStack Query, Zustand, Zod",
   ],
   "/home/mohamed/stack/frontend.txt": [
-    "React, Next.js, TypeScript, React Native, Tailwind CSS, TanStack Query",
+    "React, Next.js, TypeScript, Vue.js, Tailwind CSS, shadcn/ui, React Native",
   ],
   "/home/mohamed/stack/backend.txt": [
-    "Node.js, NestJS, Express.js, REST, GraphQL, WebSockets, OpenAPI",
+    "Node.js, Express.js, NestJS, REST APIs, GraphQL",
   ],
-  "/home/mohamed/stack/devops.txt": [
-    "Docker, Kubernetes, CI/CD, Nginx, AWS, Azure, Linux, Terraform",
+  "/home/mohamed/stack/tooling.txt": [
+    "Git, Docker, CI/CD, Jest, React Testing Library, Cypress, Linux, AWS",
   ],
 }
 
@@ -434,13 +426,14 @@ function LinuxWorkstation() {
               <span className="text-primary">$</span> cat ./mohamed/summary.txt
             </p>
             <p className="pl-4 text-foreground">
-              Full Stack Engineer focused on production-ready web apps.
+              Senior Frontend Engineer focused on scalable React and Next.js
+              products.
             </p>
             <p>
               <span className="text-primary">$</span> grep --skills ./resume.md
             </p>
             <p className="pl-4">
-              React Next.js TypeScript Node.js NestJS Docker PostgreSQL SEO
+              React Next.js TypeScript TanStack Query Zustand Node.js REST APIs
             </p>
           </div>
         </motion.div>

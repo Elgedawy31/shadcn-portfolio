@@ -1,4 +1,4 @@
-import { BracketsCurly, Car, Leaf, ShoppingBag } from "@phosphor-icons/react"
+import { Car, Factory, ShieldCheck } from "@phosphor-icons/react"
 import type { Icon } from "@phosphor-icons/react"
 
 export type ProjectEntry = {
@@ -20,107 +20,58 @@ export type ProjectEntry = {
 }
 
 /**
- * Featured projects aligned with `public/mohamed-elgedawy-fullStack.pdf`.
- * Add image URLs here later when project visuals are ready.
+ * Featured projects aligned with `public/mohamed-elgedawy-frontend.pdf`.
  */
 export const projectEntries: readonly ProjectEntry[] = [
   {
     title: "Auto Power",
-    category: "Car Dealership & CRM Platform",
+    category: "Car Dealership & Showcase Platform",
     status: "Live",
     summary:
-      "A full-stack car listings and CRM system for inventory, customer operations, APIs, and reliable deployment.",
+      "A modern automotive platform showcasing multiple car brands with responsive UI and optimized performance for seamless browsing.",
     impact:
-      "Dealership operations connected through listings, CRM workflows, and production-ready infrastructure.",
+      "Structured layouts, fast navigation, and SEO-friendly pages that improve visibility and conversion for dealership operations.",
     liveUrl: "https://autopower.sa",
     imageSrc: "/projects/auto-power-showcase.png",
     imageAlt: "Auto Power car dealership platform screenshot",
-    tags: ["Next.js", "TypeScript", "shadcn/ui", "CRM", "CI/CD"],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "TanStack Query", "Zustand", "Zod"],
     highlights: [
-      "Built the platform across frontend and backend, including API design and data management.",
-      "Dockerized the application for consistent delivery across environments.",
-      "Implemented CI/CD pipelines to improve deployment reliability and release speed.",
+      "Developed a modern automotive platform showcasing multiple car brands with responsive UI and optimized performance.",
+      "Implemented structured layouts and fast navigation for a seamless browsing experience.",
+      "Built SEO-friendly pages to improve visibility and conversion across the dealership funnel.",
     ],
     Icon: Car,
   },
   {
-    title: "Luxe",
-    category: "Luxury E-commerce Platform",
+    title: "RD App",
+    category: "Insurance Management System",
     status: "Live",
     summary:
-      "A premium e-commerce experience for curated luxury collections, product discovery, wishlist flows, cart actions, and concierge content.",
+      "A comprehensive insurance management dashboard with secure authentication and a user-friendly interface for agents and customers.",
     impact:
-      "Transforms a fashion storefront into a polished shopping journey with editorial collection pages and conversion-focused product cards.",
-    liveUrl: "https://luxe-theta-six.vercel.app/",
-    imageSrc: "/projects/luxe-showcase.png",
-    imageAlt: "Luxe luxury e-commerce platform screenshot",
-    tags: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "E-commerce",
-      "Cloudinary",
-      "Multilingual",
-    ],
+      "Scalable state management and data handling that keeps agent and customer workflows fast, reliable, and easy to navigate.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "TanStack Query", "Zustand", "Zod"],
     highlights: [
-      "Built a polished storefront with hero campaigns, curated collection sections, and featured product merchandising.",
-      "Implemented shopping interactions including product cards, wishlist actions, cart entry points, and account navigation.",
-      "Integrated Cloudinary-hosted visual content for crisp luxury imagery and fast storefront presentation.",
-      "Structured the experience for multilingual browsing with concierge, contact, and brand-story pages.",
+      "Developed a comprehensive insurance management dashboard with secure authentication flows.",
+      "Designed a user-friendly interface tailored for both agents and end customers.",
+      "Built scalable state management and data handling using modern React tools for efficient performance.",
     ],
-    Icon: ShoppingBag,
+    Icon: ShieldCheck,
   },
   {
-    title: "Alomera",
-    category: "Agriculture E-commerce & Dashboard",
-    status: "Case study",
+    title: "Clad Cut",
+    category: "Cladding Fabrication & CNC Automation",
+    status: "Live",
     summary:
-      "An agriculture e-commerce platform with product catalog, customer flows, dashboard operations, and reliable deployment.",
+      "A specialized engineering platform for generating cladding fabrication drawings and CNC files, reducing manual effort in industrial workflows.",
     impact:
-      "Built to support agricultural product sales, admin operations, and maintainable product growth.",
-    liveUrl: "https://agri.alomera-eg.com/",
-    imageSrc: "/projects/alomera-showcase.png",
-    imageAlt: "Alomera agriculture e-commerce platform screenshot",
-    tags: [
-      "Next.js",
-      "TypeScript",
-      "shadcn/ui",
-      "Dashboard",
-      "Docker",
-      "CI/CD",
-      "Architecture",
-    ],
+      "Optimized data processing and intuitive UI that minimize errors and improve accuracy in cladding fabrication operations.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "TanStack Query", "Zustand", "Zod"],
     highlights: [
-      "Built an Arabic storefront for agricultural products with category and product browsing.",
-      "Developed dashboard tooling for products, orders, and content operations.",
-      "Prepared Docker and CI/CD foundations for reliable deployment.",
+      "Developed a specialized engineering platform for generating cladding fabrication drawings and CNC files.",
+      "Significantly reduced manual effort and production time in industrial operations.",
+      "Implemented optimized data processing and intuitive UI to minimize errors and improve accuracy.",
     ],
-    Icon: Leaf,
-  },
-  {
-    title: "Fofodio Platform",
-    category: "Enterprise ERP/CRM Platform",
-    status: "GitHub",
-    summary:
-      "A modular enterprise platform with admin, CRM, communication, backend services, and deployment workflows.",
-    impact:
-      "Large-scale business modules structured for maintainable frontend and backend development.",
-    repoLinks: [
-      {
-        label: "Frontend Repo",
-        href: "https://github.com/Elgedawy31/rofodio-frontend",
-      },
-      {
-        label: "Backend Repo",
-        href: "https://github.com/Elgedawy31/rofodio-backend",
-      },
-    ],
-    tags: ["ERP", "CRM", "Monorepo", "Module federation"],
-    highlights: [
-      "Built enterprise modules including admin panel, CRM, and communication workflows.",
-      "Structured frontend delivery with monorepo architecture and Vite module federation.",
-      "Designed backend services and Docker-based deployment pipelines for complex business workflows.",
-    ],
-    Icon: BracketsCurly,
+    Icon: Factory,
   },
 ]

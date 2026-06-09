@@ -1,5 +1,5 @@
 import type { Icon } from "@phosphor-icons/react"
-import { Cloud, Code, Cpu, Database } from "@phosphor-icons/react"
+import { Cloud, Code, Cpu, PaintBrush } from "@phosphor-icons/react"
 
 export type SkillGroup = {
   title: string
@@ -8,67 +8,68 @@ export type SkillGroup = {
   skills: readonly string[]
 }
 
-/** Grouped skills — keep aligned with your public résumé PDF when you update it. */
+/** Grouped skills — keep aligned with `public/mohamed-elgedawy-frontend.pdf`. */
 export const skillGroups: readonly SkillGroup[] = [
   {
     title: "Frontend",
-    blurb: "Interfaces, design systems, and web performance.",
+    blurb: "Modern interfaces, component architecture, and web performance.",
     Icon: Code,
     skills: [
       "React",
       "Next.js",
+      "Vue.js",
       "TypeScript",
+      "JavaScript (ES6+)",
       "React Native",
+      "Vite",
+      "Webpack",
+    ],
+  },
+  {
+    title: "UI & Styling",
+    blurb: "Design systems, responsive layouts, and accessible experiences.",
+    Icon: PaintBrush,
+    skills: [
+      "HTML5",
+      "CSS3",
       "Tailwind CSS",
-      "TanStack Query",
-      "Zustand",
-      "Redux Toolkit",
-      "Zod",
+      "Sass",
+      "shadcn/ui",
+      "Responsive Design",
+      "Accessibility",
       "SEO",
     ],
   },
   {
-    title: "Backend",
-    blurb: "APIs, services, and integration layers.",
+    title: "State & Testing",
+    blurb: "Predictable data flow, forms, and quality assurance.",
     Icon: Cpu,
     skills: [
-      "Node.js",
-      "NestJS",
-      "Express.js",
-      "REST",
-      "GraphQL",
-      "WebSockets",
-      "tRPC",
-      "OpenAPI / Swagger",
+      "Redux Toolkit",
+      "Zustand",
+      "TanStack Query",
+      "React Hook Form",
+      "Zod",
       "Jest",
+      "React Testing Library",
+      "Cypress",
     ],
   },
   {
-    title: "Data",
-    blurb: "Persistence, modeling, and data access.",
-    Icon: Database,
-    skills: [
-      "PostgreSQL",
-      "MongoDB",
-      "MySQL",
-      "Prisma",
-      "Redis",
-      "Schema design & migrations",
-    ],
-  },
-  {
-    title: "Platform & DevOps",
-    blurb: "Shipping, observability, and cloud operations.",
+    title: "Backend & Platform",
+    blurb: "API integration, services, and shipping infrastructure.",
     Icon: Cloud,
     skills: [
+      "Node.js",
+      "Express.js",
+      "NestJS",
+      "REST APIs",
+      "GraphQL",
+      "Git",
       "Docker",
-      "Kubernetes",
       "CI/CD",
-      "Nginx",
-      "AWS",
-      "Azure",
       "Linux",
-      "Terraform",
+      "AWS",
     ],
   },
 ]

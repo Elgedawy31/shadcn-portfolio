@@ -16,12 +16,12 @@ export type ExperienceEntry = {
 }
 
 /**
- * Work history aligned with `public/mohamed-elgedawy-fullStack.pdf`.
+ * Work history aligned with `public/mohamed-elgedawy-frontend.pdf`.
  * Update this file when the résumé changes.
  */
 export const experienceEntries: readonly ExperienceEntry[] = [
   {
-    title: "Frontend Engineer",
+    title: "Frontend Developer",
     company: "DomApp",
     location: "Egypt",
     arrangement: "Hybrid, Full-time",
@@ -29,22 +29,22 @@ export const experienceEntries: readonly ExperienceEntry[] = [
     endLabel: null,
     current: true,
     highlights: [
-      "Develop scalable, high-performance user interfaces and reusable components using React and Next.js.",
-      "Integrated REST APIs and implemented secure authentication for efficient, reliable data handling.",
-      "Optimized application performance, reducing load time by 35% and improving overall user experience.",
+      "Develop and maintain high-performance dashboards using React, Next.js, and TypeScript.",
+      "Implement secure authentication flows and integrate REST APIs for efficient data management.",
+      "Optimized performance and reduced page load time by 35%.",
     ],
   },
   {
-    title: "Full Stack Engineer",
+    title: "Full Stack Developer",
     company: "Rafeeq Group",
     location: "Egypt",
     arrangement: "Hybrid, Full-time",
     startLabel: "2024-12",
     endLabel: "2025-05",
     highlights: [
-      "Designed end-to-end web applications across frontend and backend using Next.js and NestJS.",
-      "Built scalable APIs and managed deployment pipelines with Docker and CI/CD practices.",
-      "Led development efforts, improving system performance and SEO.",
+      "Developed production-level web applications using React, Next.js, and TypeScript.",
+      "Built responsive e-commerce and corporate platforms with polished, conversion-focused UX.",
+      "Optimized performance, SEO, and user experience across applications.",
     ],
   },
   {
@@ -56,7 +56,7 @@ export const experienceEntries: readonly ExperienceEntry[] = [
     endLabel: "2024-12",
     highlights: [
       "Developed modern web applications using React, Next.js, and TypeScript for scalable production environments.",
-      "Improved application performance, raising Lighthouse score from 72 to 95.",
+      "Improved application performance, increasing Lighthouse score from 72 to 95.",
       "Reduced frontend bundle size by 25%, improving loading speed and overall user experience.",
     ],
   },
@@ -68,22 +68,22 @@ export const experienceEntries: readonly ExperienceEntry[] = [
     startLabel: "2022-07",
     endLabel: "2024-07",
     highlights: [
-      "Built web and mobile apps using MERN, React Native, and Expo.",
-      "Implemented scalable architecture with monorepo and Vite module federation.",
-      "Developed APIs and delivered systems such as HR, ERP, and dashboards.",
+      "Developed web applications using React, Next.js, and TypeScript.",
+      "Built interactive HR systems, email platforms, and ERP/CRM dashboards.",
+      "Integrated REST APIs and implemented efficient client-side state and data management.",
     ],
   },
   {
-    title: "Full Stack Engineer",
+    title: "Freelance Developer",
     company: "Self Employed",
     location: "Worldwide",
     arrangement: "Freelance / contract",
     startLabel: "2022-02",
     endLabel: "2025-09",
     highlights: [
-      "Delivered 10+ web and mobile applications across frontend and backend.",
-      "Built APIs and scalable systems and managed deployment pipelines.",
-      "Developed responsive, SEO-friendly platforms, improving performance and user experience.",
+      "Delivered 10+ freelance web projects with high client satisfaction and consistent on-time delivery.",
+      "Built modern web applications using React, Next.js, and TypeScript with a focus on performance.",
+      "Developed responsive, SEO-friendly websites that helped clients strengthen their online presence.",
     ],
   },
 ]

@@ -236,8 +236,8 @@ function SiteNavbar() {
               )}
             </button>
             <a
-              href="/mohamed-elgedawy-fullStack.pdf"
-              download="mohamed-elgedawy-fullStack.pdf"
+              href="/mohamed-elgedawy-frontend.pdf"
+              download="mohamed-elgedawy-frontend.pdf"
               className="group hidden h-8 items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none sm:inline-flex"
             >
               <span className="text-primary transition-colors duration-200 group-hover:text-foreground">
@@ -320,8 +320,8 @@ function SiteNavbar() {
                 </div>
 
                 <a
-                  href="/mohamed-elgedawy-fullStack.pdf"
-                  download="mohamed-elgedawy-fullStack.pdf"
+                  href="/mohamed-elgedawy-frontend.pdf"
+                  download="mohamed-elgedawy-frontend.pdf"
                   className="group flex min-h-10 items-center justify-between gap-3 border-t border-border/45 pt-3 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                 >
                   <span className="min-w-0 truncate">

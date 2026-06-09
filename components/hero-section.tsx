@@ -21,15 +21,15 @@ const stackItems = [
   "React",
   "Next.js",
   "TypeScript",
+  "TanStack Query",
+  "Zustand",
   "Node.js",
-  "NestJS",
-  "Docker",
 ]
 const roleTitles = [
-  "Frontend Engineer",
-  "Backend Engineer",
-  "Full Stack Engineer",
-  "DevOps Engineer",
+  "Senior Frontend Engineer",
+  "React Specialist",
+  "UI Engineer",
+  "Frontend Architect",
 ]
 
 const metrics: readonly {
@@ -42,31 +42,31 @@ const metrics: readonly {
   gridClass: string
 }[] = [
   {
-    value: "3+",
+    value: "4+",
     label: "Years in production",
-    hint: "Shipping full-stack & cloud-backed apps end to end.",
+    hint: "Building scalable, high-performance web applications with React and Next.js.",
     Icon: Briefcase,
     featured: true,
     gridClass: "sm:col-span-2 lg:col-span-5 lg:row-span-2",
   },
   {
-    value: "98+",
+    value: "95",
     label: "Lighthouse performance",
-    hint: "Performance-first builds; strong scores on real audit runs.",
+    hint: "Performance-first builds with measurable gains on real production audits.",
     Icon: Gauge,
     gridClass: "lg:col-span-4 lg:col-start-6 lg:row-start-1",
   },
   {
-    value: "20+",
-    label: "Products delivered",
-    hint: "MVPs, internal tools, and customer-facing releases.",
+    value: "10+",
+    label: "Projects delivered",
+    hint: "Freelance and product work with consistent on-time delivery.",
     Icon: Package,
     gridClass: "lg:col-span-3 lg:col-start-10 lg:row-start-1",
   },
   {
-    value: "15+",
-    label: "APIs & integrations",
-    hint: "REST, GraphQL, webhooks, and third-party platform work.",
+    value: "35%",
+    label: "Faster page loads",
+    hint: "Optimized rendering, bundle size, and API integration for real user impact.",
     Icon: PlugsConnected,
     gridClass: "sm:col-span-2 lg:col-span-7 lg:col-start-6 lg:row-start-2",
   },
@@ -255,9 +255,10 @@ function HeroSection() {
               className="max-w-2xl text-base leading-8 text-pretty text-muted-foreground sm:text-lg"
               variants={itemVariants}
             >
-              I design and ship production-ready applications across frontend,
-              backend, full-stack, and DevOps workflows with a focus on
-              performance, SEO, and scalable architecture.
+              Senior Frontend Engineer with 4 years of experience building
+              scalable, high-performance web applications using React, Next.js,
+              and TypeScript — with solid backend integration skills across
+              REST APIs, Node.js, and modern deployment workflows.
             </motion.p>
           </motion.div>
 
@@ -450,8 +451,8 @@ function HeroSection() {
                   {featured ? (
                     <div className="relative z-10 mt-6 hidden h-full min-w-[40%] flex-col justify-end border-t border-dashed border-border/60 pt-6 font-mono text-[0.65rem] leading-relaxed tracking-[0.14em] text-muted-foreground uppercase sm:mt-0 sm:flex sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6">
                       <p className="text-balance">
-                        Production ownership across UI, APIs, infra, and release
-                        hygiene—not slide-deck estimates.
+                        Reusable component architecture, performance tuning, and
+                        API integration—not slide-deck estimates.
                       </p>
                     </div>
                   ) : null}

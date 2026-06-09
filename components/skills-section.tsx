@@ -68,8 +68,8 @@ function SkillsSection() {
             </h2>
             <div className="border-l-2 border-primary/35 pl-3 sm:pl-4">
               <p className="font-mono text-xs leading-relaxed tracking-wide text-pretty text-muted-foreground sm:text-[0.8125rem] sm:leading-relaxed">
-                Production stack and tooling, grouped by domain—frontend through
-                data and platform.
+                Frontend-first stack with state management, testing, and backend
+                integration—grouped by domain.
               </p>
             </div>
           </div>

@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
 
 const siteUrl = "https://mohamedelgedawy.com"
 const profileImage = "/logo.png"
-const resumeUrl = "/mohamed-elgedawy-fullStack.pdf"
+const resumeUrl = "/mohamed-elgedawy-frontend.pdf"
 const previewImageUrl = `${siteUrl}${profileImage}`
 const resumePreviewUrl = `${siteUrl}${resumeUrl}`
 
@@ -32,37 +32,36 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Mohamed Elgedawy | Full Stack Engineer",
+    default: "Mohamed Elgedawy | Senior Frontend Engineer",
     template: "%s | Mohamed Elgedawy",
   },
   description:
-    "Resume and portfolio of Mohamed Elgedawy, a Full Stack Engineer specializing in React, Next.js, TypeScript, Node.js, NestJS, REST APIs, Docker, CI/CD, and scalable production web applications.",
+    "Resume and portfolio of Mohamed Elgedawy, a Senior Frontend Engineer specializing in React, Next.js, TypeScript, responsive UI, performance optimization, REST API integration, and scalable component architecture.",
   applicationName: "Mohamed Elgedawy Portfolio",
   authors: [{ name: "Mohamed Elgedawy", url: siteUrl }],
   creator: "Mohamed Elgedawy",
   publisher: "Mohamed Elgedawy",
   category: "Portfolio",
-  classification: "Full Stack Engineer Resume and Portfolio",
+  classification: "Senior Frontend Engineer Resume and Portfolio",
   keywords: [
     "Mohamed Elgedawy",
     "Mohamed Elgedawy resume",
-    "Full Stack Engineer",
-    "Full Stack Developer",
+    "Senior Frontend Engineer",
+    "Frontend Developer",
     "React Developer",
     "Next.js Developer",
-    "Node.js Developer",
-    "NestJS Developer",
     "TypeScript Developer",
     "Frontend Engineer",
-    "Backend Engineer",
+    "UI Engineer",
     "React Native Developer",
-    "Docker",
-    "CI/CD",
-    "AWS",
-    "MongoDB",
-    "PostgreSQL",
-    "ERP developer",
-    "CRM developer",
+    "TanStack Query",
+    "Zustand",
+    "Tailwind CSS",
+    "shadcn/ui",
+    "Node.js",
+    "REST APIs",
+    "Performance Optimization",
+    "Lighthouse",
     "Egypt software engineer",
   ],
   alternates: {
@@ -93,9 +92,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "mohamedelgedawy.com",
-    title: "Mohamed Elgedawy | Full Stack Engineer",
+    title: "Mohamed Elgedawy | Senior Frontend Engineer",
     description:
-      "Full Stack Engineer building scalable, production-ready applications with React, Next.js, TypeScript, Node.js, NestJS, Docker, CI/CD, and cloud deployments.",
+      "Senior Frontend Engineer building scalable, high-performance web applications with React, Next.js, TypeScript, TanStack Query, and REST API integration.",
     firstName: "Mohamed",
     lastName: "Elgedawy",
     username: "mohamedelgedawy",
@@ -105,20 +104,20 @@ export const metadata: Metadata = {
         url: previewImageUrl,
         width: 1024,
         height: 1536,
-        alt: "Mohamed Elgedawy, Full Stack Engineer",
+        alt: "Mohamed Elgedawy, Senior Frontend Engineer",
         type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohamed Elgedawy | Full Stack Engineer",
+    title: "Mohamed Elgedawy | Senior Frontend Engineer",
     description:
-      "React, Next.js, TypeScript, Node.js, NestJS, Docker, CI/CD, and cloud-focused Full Stack Engineer.",
+      "React, Next.js, TypeScript, TanStack Query, and performance-focused Senior Frontend Engineer with backend integration experience.",
     images: [
       {
         url: previewImageUrl,
-        alt: "Mohamed Elgedawy, Full Stack Engineer",
+        alt: "Mohamed Elgedawy, Senior Frontend Engineer",
       },
     ],
   },
@@ -140,7 +139,7 @@ export const metadata: Metadata = {
     "website:domain": "mohamedelgedawy.com",
     "resume:url": resumePreviewUrl,
     "contact:email": "mohamedelgedawy40@gmail.com",
-    "linkedin:profile": "https://www.linkedin.com/in/mohamed-elgedawy-780500242/",
+    "linkedin:profile": "https://www.linkedin.com/in/mohamedelgedawy",
     "github:profile": "https://github.com/Elgedawy31",
   },
 }
@@ -149,10 +148,10 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Mohamed Elgedawy",
-  alternateName: "Mohamed Elgedawy Full Stack Engineer",
-  jobTitle: "Full Stack Engineer",
+  alternateName: "Mohamed Elgedawy Senior Frontend Engineer",
+  jobTitle: "Senior Frontend Engineer",
   description:
-    "Full Stack Engineer experienced in scalable web applications using React, Next.js, TypeScript, Node.js, NestJS, REST APIs, Docker, CI/CD, and cloud environments.",
+    "Senior Frontend Engineer with 4 years of experience building scalable, high-performance web applications using React, Next.js, TypeScript, and REST API integration.",
   url: siteUrl,
   image: previewImageUrl,
   email: "mailto:mohamedelgedawy40@gmail.com",
@@ -162,7 +161,7 @@ const personJsonLd = {
     addressCountry: "EG",
   },
   sameAs: [
-    "https://www.linkedin.com/in/mohamed-elgedawy-780500242/",
+    "https://www.linkedin.com/in/mohamedelgedawy",
     "https://github.com/Elgedawy31",
   ],
   alumniOf: {
@@ -174,29 +173,35 @@ const personJsonLd = {
     "Next.js",
     "TypeScript",
     "JavaScript",
+    "Vue.js",
+    "Tailwind CSS",
+    "shadcn/ui",
+    "TanStack Query",
+    "Zustand",
+    "Redux Toolkit",
+    "React Hook Form",
+    "Zod",
+    "Jest",
+    "React Testing Library",
+    "Cypress",
     "Node.js",
     "Express.js",
     "NestJS",
     "REST APIs",
     "GraphQL",
-    "MongoDB",
-    "PostgreSQL",
-    "MySQL",
     "React Native",
     "Docker",
-    "Kubernetes",
     "CI/CD",
-    "Nginx",
     "AWS",
-    "Azure",
     "SEO",
     "Performance Optimization",
+    "Accessibility",
   ],
   hasOccupation: {
     "@type": "Occupation",
-    name: "Full Stack Engineer",
+    name: "Senior Frontend Engineer",
     skills:
-      "React, Next.js, TypeScript, Node.js, NestJS, REST APIs, GraphQL, Docker, CI/CD, AWS, MongoDB, PostgreSQL, React Native",
+      "React, Next.js, TypeScript, TanStack Query, Zustand, Tailwind CSS, REST APIs, Node.js, NestJS, Jest, Cypress",
   },
 }
 

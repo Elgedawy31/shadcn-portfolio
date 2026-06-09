@@ -73,8 +73,8 @@ function ExperienceSection() {
             </h2>
             <div className="border-l-2 border-primary/35 pl-3 sm:pl-4">
               <p className="font-mono text-xs leading-relaxed tracking-wide text-pretty text-muted-foreground sm:text-[0.8125rem] sm:leading-relaxed">
-                Production roles across product companies and independent
-                delivery—frontend through platform.
+                Production roles across product companies and freelance
+                delivery—frontend-first with full-stack integration experience.
               </p>
             </div>
           </div>

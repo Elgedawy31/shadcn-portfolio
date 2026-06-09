@@ -106,7 +106,7 @@ function SplashScreen({ children }: { children: React.ReactNode }) {
                     delay: 0.18,
                   }}
                 >
-                  Full Stack Engineer
+                  Senior Frontend Engineer
                 </motion.p>
                 <motion.h1
                   className="bg-[linear-gradient(115deg,var(--foreground),var(--primary),color-mix(in_oklch,var(--primary)_50%,var(--foreground)))] bg-clip-text font-heading text-4xl leading-tight font-semibold text-transparent sm:text-6xl"
