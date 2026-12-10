@@ -1,9 +1,8 @@
 import type { Metadata } from "next"
-import { JetBrains_Mono, Montserrat, Oxanium } from "next/font/google"
+import { JetBrains_Mono } from "next/font/google"
+import localFont from "next/font/local"
 
 import "./globals.css"
-import { CustomCursor } from "@/components/custom-cursor"
-import { SmoothScroll } from "@/components/smooth-scroll"
 import { SplashScreen } from "@/components/splash-screen"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
@@ -14,13 +13,17 @@ const resumeUrl = "/mohamed-elgedawy-fullStack.pdf"
 const previewImageUrl = `${siteUrl}${profileImage}`
 const resumePreviewUrl = `${siteUrl}${resumeUrl}`
 
-const fontHeading = Oxanium({
-  subsets: ["latin"],
+const fontHeading = localFont({
+  src: "./fonts/ClashGrotesk-Variable.woff2",
+  weight: "200 700",
+  display: "swap",
   variable: "--font-heading",
 })
 
-const fontSans = Montserrat({
-  subsets: ["latin"],
+const fontSans = localFont({
+  src: "./fonts/Satoshi-Variable.woff2",
+  weight: "300 900",
+  display: "swap",
   variable: "--font-sans",
 })
 
@@ -140,7 +143,8 @@ export const metadata: Metadata = {
     "website:domain": "mohamedelgedawy.com",
     "resume:url": resumePreviewUrl,
     "contact:email": "mohamedelgedawy40@gmail.com",
-    "linkedin:profile": "https://www.linkedin.com/in/mohamed-elgedawy-780500242/",
+    "linkedin:profile":
+      "https://www.linkedin.com/in/mohamed-elgedawy-780500242/",
     "github:profile": "https://github.com/Elgedawy31",
   },
 }
@@ -233,10 +237,7 @@ export default function RootLayout({
           }}
         />
         <ThemeProvider>
-          <CustomCursor />
-          <SplashScreen>
-            <SmoothScroll>{children}</SmoothScroll>
-          </SplashScreen>
+          <SplashScreen>{children}</SplashScreen>
         </ThemeProvider>
       </body>
     </html>

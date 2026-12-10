@@ -1,60 +1,22 @@
 "use client"
 
 import { Buildings } from "@phosphor-icons/react"
-import { motion, type Variants } from "framer-motion"
 
-import { useSplashReady } from "@/components/splash-ready"
 import {
   experienceEntries,
   formatMonthYear,
   yearMonthToDateAttr,
 } from "@/lib/experience-data"
 
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { delayChildren: 0.08, staggerChildren: 0.07 },
-  },
-}
-
-const headerVariants: Variants = {
-  hidden: { opacity: 0, x: 28, filter: "blur(8px)" },
-  visible: {
-    opacity: 1,
-    x: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.65, ease: "easeOut" },
-  },
-}
-
-const rowVariants: Variants = {
-  hidden: { opacity: 0, x: -26, filter: "blur(8px)" },
-  visible: {
-    opacity: 1,
-    x: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.65, ease: "easeOut" },
-  },
-}
-
 function ExperienceSection() {
-  const isSplashReady = useSplashReady()
-
   return (
     <section
       id="experience"
       aria-labelledby="experience-heading"
       className="mx-auto w-full max-w-7xl border-t border-border/70 px-4 py-16 sm:py-20"
     >
-      <motion.div
-        className="space-y-12 sm:space-y-14"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView={isSplashReady ? "visible" : "hidden"}
-        viewport={{ once: true, amount: 0.18 }}
-      >
-        <motion.div className="max-w-3xl space-y-6" variants={headerVariants}>
+      <div className="space-y-12 sm:space-y-14">
+        <div className="max-w-3xl space-y-6">
           <div className="flex items-center gap-4">
             <span className="shrink-0 font-mono text-[0.65rem] font-medium tracking-[0.22em] text-muted-foreground uppercase">
               Career log
@@ -78,7 +40,7 @@ function ExperienceSection() {
               </p>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         <div className="relative w-full border-t border-border/50">
           <div
@@ -91,10 +53,8 @@ function ExperienceSection() {
               const indexLabel = String(index + 1).padStart(2, "0")
 
               return (
-                <motion.li
+                <li
                   key={`${entry.company}-${entry.startLabel}`}
-                  variants={rowVariants}
-                  transition={{ delay: 0.04 * index }}
                   className="border-b border-border/35 py-9 last:border-b-0 sm:py-10 lg:py-11"
                 >
                   <article className="grid gap-6 lg:grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] lg:gap-x-10 xl:grid-cols-[minmax(0,9rem)_minmax(0,1fr)]">
@@ -183,12 +143,12 @@ function ExperienceSection() {
                       </ul>
                     </div>
                   </article>
-                </motion.li>
+                </li>
               )
             })}
           </ol>
         </div>
-      </motion.div>
+      </div>
     </section>
   )
 }

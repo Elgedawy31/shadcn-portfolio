@@ -1,173 +1,156 @@
 "use client"
 
 import * as React from "react"
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 
 import { AmbientGridPattern } from "@/components/ambient-grid"
 import {
   markSplashReady,
   useSplashDocumentScrollLock,
+  useSplashReady,
 } from "@/components/splash-ready"
+import { gsap, useGSAP } from "@/lib/gsap"
+import { cn } from "@/lib/utils"
 
 function SplashScreen({ children }: { children: React.ReactNode }) {
-  const prefersReducedMotion = useReducedMotion()
+  const overlayRef = React.useRef<HTMLDivElement>(null)
+  const barRef = React.useRef<HTMLDivElement>(null)
+  const percentRef = React.useRef<HTMLSpanElement>(null)
+  const isReady = useSplashReady()
   const [isVisible, setIsVisible] = React.useState(true)
-  const [scrollLocked, setScrollLocked] = React.useState(true)
-  const [progress, setProgress] = React.useState(0)
 
-  useSplashDocumentScrollLock(scrollLocked)
+  useSplashDocumentScrollLock(isVisible)
 
-  React.useEffect(() => {
-    const duration = prefersReducedMotion ? 450 : 2200
-    const startedAt = performance.now()
+  useGSAP(
+    () => {
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+      const progress = { value: 0 }
+      const timeline = gsap.timeline({
+        defaults: { ease: "power3.out" },
+      })
 
-    const progressTimer = window.setInterval(() => {
-      const elapsed = performance.now() - startedAt
-      const nextProgress = Math.min(100, Math.round((elapsed / duration) * 100))
+      if (reduceMotion) {
+        gsap.set("[data-splash-ring], [data-splash-item]", { autoAlpha: 1 })
+      } else {
+        timeline
+          .fromTo(
+            "[data-splash-ring]",
+            { autoAlpha: 0, scale: 0.9 },
+            { autoAlpha: 1, scale: 1, duration: 0.55 }
+          )
+          .fromTo(
+            "[data-splash-item]",
+            { autoAlpha: 0, y: 14 },
+            { autoAlpha: 1, y: 0, duration: 0.55, stagger: 0.1 },
+            0.15
+          )
+      }
 
-      setProgress(nextProgress)
-    }, 32)
+      timeline
+        .to(
+          progress,
+          {
+            value: 100,
+            duration: reduceMotion ? 0.45 : 2.2,
+            ease: "power1.inOut",
+            onUpdate: () => {
+              const value = Math.round(progress.value)
 
-    const closeTimer = window.setTimeout(() => {
-      setProgress(100)
-      setIsVisible(false)
-      markSplashReady()
-    }, duration)
+              if (barRef.current) {
+                barRef.current.style.transform = `scaleX(${value / 100})`
+              }
 
-    return () => {
-      window.clearInterval(progressTimer)
-      window.clearTimeout(closeTimer)
-    }
-  }, [prefersReducedMotion])
+              if (percentRef.current) {
+                percentRef.current.textContent = `${value}%`
+              }
+            },
+          },
+          0
+        )
+        .add(() => markSplashReady())
+        .to(overlayRef.current, {
+          autoAlpha: 0,
+          scale: reduceMotion ? 1 : 1.015,
+          filter: reduceMotion ? "none" : "blur(10px)",
+          duration: reduceMotion ? 0.15 : 0.55,
+          ease: "power2.inOut",
+          onComplete: () => setIsVisible(false),
+        })
+    },
+    { scope: overlayRef }
+  )
 
   return (
     <>
-      <AnimatePresence
-        mode="wait"
-        onExitComplete={() => {
-          setScrollLocked(false)
-        }}
-      >
-        {isVisible ? (
-          <motion.div
-            aria-live="polite"
-            aria-label="Loading Mohamed Elgedawy portfolio"
-            className="fixed inset-0 z-50 grid min-h-svh place-items-center overflow-hidden bg-background px-6 text-foreground"
-            initial={{ opacity: 1 }}
-            exit={{
-              opacity: 0,
-              scale: prefersReducedMotion ? 1 : 1.015,
-              filter: prefersReducedMotion ? "none" : "blur(10px)",
-            }}
-            transition={{
-              duration: prefersReducedMotion ? 0.15 : 0.55,
-              ease: "easeInOut",
-            }}
-          >
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,color-mix(in_oklch,var(--primary)_16%,transparent),transparent_52%)]" />
-            <AmbientGridPattern />
+      {isVisible ? (
+        <div
+          ref={overlayRef}
+          data-splash-overlay
+          aria-live="polite"
+          aria-label="Loading Mohamed Elgedawy portfolio"
+          className="fixed inset-0 z-50 grid min-h-svh place-items-center overflow-hidden bg-background px-6 text-foreground"
+        >
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,color-mix(in_oklch,var(--primary)_16%,transparent),transparent_52%)]" />
+          <AmbientGridPattern />
 
-            <motion.div
-              className="relative flex w-full max-w-xl flex-col items-center gap-8 text-center"
-              initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: prefersReducedMotion ? 0.2 : 0.65,
-                ease: [0.22, 1, 0.36, 1],
-              }}
+          <div className="relative flex w-full max-w-xl flex-col items-center gap-8 text-center">
+            <div
+              data-splash-ring
+              className="invisible grid size-20 place-items-center rounded-full border border-border/70 bg-background/70 shadow-[0_24px_80px_color-mix(in_oklch,var(--foreground)_12%,transparent)] backdrop-blur-xl"
             >
-              <motion.div
-                className="grid size-20 place-items-center rounded-full border border-border/70 bg-background/70 shadow-[0_24px_80px_color-mix(in_oklch,var(--foreground)_12%,transparent)] backdrop-blur-xl"
-                initial={{ scale: prefersReducedMotion ? 1 : 0.9, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{
-                  duration: prefersReducedMotion ? 0.2 : 0.55,
-                  delay: 0.1,
-                }}
+              <div className="size-11 animate-spin rounded-full border-2 border-primary/20 border-t-primary [animation-duration:0.9s] motion-reduce:animate-none" />
+            </div>
+
+            <div className="space-y-3">
+              <p
+                data-splash-item
+                className="invisible text-xs font-semibold tracking-[0.28em] text-muted-foreground uppercase"
               >
-                <motion.div
-                  className="size-11 rounded-full border-2 border-primary/20 border-t-primary"
-                  animate={prefersReducedMotion ? undefined : { rotate: 360 }}
-                  transition={{
-                    duration: 0.9,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
+                Full Stack Engineer
+              </p>
+              <h1
+                data-splash-item
+                className="invisible bg-[linear-gradient(115deg,var(--foreground),var(--primary),color-mix(in_oklch,var(--primary)_50%,var(--foreground)))] bg-clip-text font-heading text-4xl leading-tight font-semibold text-transparent sm:text-6xl"
+              >
+                Mohamed Elgedawy
+              </h1>
+              <p
+                data-splash-item
+                className="invisible mx-auto max-w-md text-sm leading-6 text-muted-foreground sm:text-base"
+              >
+                Preparing a fast, polished portfolio experience.
+              </p>
+            </div>
+
+            <div
+              data-splash-item
+              className="invisible w-full max-w-sm space-y-3"
+            >
+              <div className="h-1.5 overflow-hidden rounded-full bg-muted">
+                <div
+                  ref={barRef}
+                  style={{ transform: "scaleX(0)" }}
+                  className="h-full origin-left rounded-full bg-[linear-gradient(90deg,var(--primary),color-mix(in_oklch,var(--primary)_45%,var(--foreground)))]"
                 />
-              </motion.div>
-
-              <div className="space-y-3">
-                <motion.p
-                  className="text-xs font-semibold tracking-[0.28em] text-muted-foreground uppercase"
-                  initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: prefersReducedMotion ? 0.2 : 0.45,
-                    delay: 0.18,
-                  }}
-                >
-                  Full Stack Engineer
-                </motion.p>
-                <motion.h1
-                  className="bg-[linear-gradient(115deg,var(--foreground),var(--primary),color-mix(in_oklch,var(--primary)_50%,var(--foreground)))] bg-clip-text font-heading text-4xl leading-tight font-semibold text-transparent sm:text-6xl"
-                  initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: prefersReducedMotion ? 0.2 : 0.6,
-                    delay: 0.28,
-                  }}
-                >
-                  Mohamed Elgedawy
-                </motion.h1>
-                <motion.p
-                  className="mx-auto max-w-md text-sm leading-6 text-muted-foreground sm:text-base"
-                  initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: prefersReducedMotion ? 0.2 : 0.5,
-                    delay: 0.42,
-                  }}
-                >
-                  Preparing a fast, polished portfolio experience.
-                </motion.p>
               </div>
-
-              <motion.div
-                className="w-full max-w-sm space-y-3"
-                initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: prefersReducedMotion ? 0.2 : 0.5,
-                  delay: 0.55,
-                }}
-              >
-                <div className="h-1.5 overflow-hidden rounded-full bg-muted">
-                  <motion.div
-                    className="h-full rounded-full bg-[linear-gradient(90deg,var(--primary),color-mix(in_oklch,var(--primary)_45%,var(--foreground)))]"
-                    initial={{ width: "0%" }}
-                    animate={{ width: `${progress}%` }}
-                    transition={{ duration: 0.18, ease: "easeOut" }}
-                  />
-                </div>
-                <div className="flex items-center justify-between text-[0.68rem] font-medium tracking-[0.22em] text-muted-foreground uppercase">
-                  <span>Loading</span>
-                  <span>{progress}%</span>
-                </div>
-              </motion.div>
-            </motion.div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0 }}
-        animate={{ opacity: isVisible ? 0 : 1 }}
-        transition={{
-          duration: prefersReducedMotion ? 0 : 0.35,
-          delay: isVisible ? 0 : 0.1,
-        }}
+              <div className="flex items-center justify-between text-[0.68rem] font-medium tracking-[0.22em] text-muted-foreground uppercase">
+                <span>Loading</span>
+                <span ref={percentRef}>0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
+      <div
+        data-splash-content
+        className={cn(
+          "transition-opacity delay-100 duration-350 motion-reduce:transition-none",
+          isReady ? "opacity-100" : "opacity-0"
+        )}
       >
         {children}
-      </motion.div>
+      </div>
     </>
   )
 }

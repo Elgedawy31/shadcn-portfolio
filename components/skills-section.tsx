@@ -1,55 +1,16 @@
 "use client"
 
-import { motion, type Variants } from "framer-motion"
-
 import { skillGroups } from "@/lib/skills-data"
-import { useSplashReady } from "@/components/splash-ready"
-
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { delayChildren: 0.08, staggerChildren: 0.06 },
-  },
-}
-
-const headerVariants: Variants = {
-  hidden: { opacity: 0, y: -24, filter: "blur(8px)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.65, ease: "easeOut" },
-  },
-}
-
-const rowVariants: Variants = {
-  hidden: { opacity: 0, x: 26, filter: "blur(8px)" },
-  visible: {
-    opacity: 1,
-    x: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.65, ease: "easeOut" },
-  },
-}
 
 function SkillsSection() {
-  const isSplashReady = useSplashReady()
-
   return (
     <section
       id="skills"
       aria-labelledby="skills-heading"
       className="mx-auto w-full max-w-7xl border-t border-border/70 px-4 py-16 sm:py-20"
     >
-      <motion.div
-        className="space-y-12 sm:space-y-14"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView={isSplashReady ? "visible" : "hidden"}
-        viewport={{ once: true, amount: 0.18 }}
-      >
-        <motion.div className="max-w-3xl space-y-6" variants={headerVariants}>
+      <div className="space-y-12 sm:space-y-14">
+        <div className="max-w-3xl space-y-6">
           <div className="flex items-center gap-4">
             <span className="shrink-0 font-mono text-[0.65rem] font-medium tracking-[0.22em] text-muted-foreground uppercase">
               Stack map
@@ -73,7 +34,7 @@ function SkillsSection() {
               </p>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         <div className="border-t border-border/50">
           {skillGroups.map((group, index) => {
@@ -81,10 +42,8 @@ function SkillsSection() {
             const indexLabel = String(index + 1).padStart(2, "0")
 
             return (
-              <motion.article
+              <article
                 key={group.title}
-                variants={rowVariants}
-                transition={{ delay: 0.04 * index }}
                 className="grid gap-5 border-b border-border/35 py-9 last:border-b-0 sm:gap-6 sm:py-10 lg:grid-cols-[2.25rem_minmax(0,16rem)_minmax(0,1fr)] lg:items-start lg:gap-x-10 lg:gap-y-0 lg:py-11"
               >
                 <span
@@ -135,11 +94,11 @@ function SkillsSection() {
                     </li>
                   ))}
                 </ul>
-              </motion.article>
+              </article>
             )
           })}
         </div>
-      </motion.div>
+      </div>
     </section>
   )
 }

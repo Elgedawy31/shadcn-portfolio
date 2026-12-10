@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import { HardDrives, LockKey, TerminalWindow } from "@phosphor-icons/react"
-import { motion, type Variants } from "framer-motion"
 
 import { useSplashReady } from "@/components/splash-ready"
 
@@ -58,7 +57,20 @@ const directories: Record<string, string[]> = {
     "projects",
     "stack",
   ],
-  "/home/mohamed/projects": ["auto-power", "luxe", "alomera", "fofodio"],
+  "/home/mohamed/projects": [
+    "nabrix",
+    "wingital",
+    "shams-lifestyle",
+    "milano-palace",
+    "auto-power",
+    "luxe",
+    "alomera",
+    "fofodio",
+  ],
+  "/home/mohamed/projects/nabrix": ["README.md", "stack.txt"],
+  "/home/mohamed/projects/wingital": ["README.md", "stack.txt"],
+  "/home/mohamed/projects/shams-lifestyle": ["README.md", "stack.txt"],
+  "/home/mohamed/projects/milano-palace": ["README.md", "stack.txt"],
   "/home/mohamed/projects/auto-power": ["README.md", "stack.txt"],
   "/home/mohamed/projects/luxe": ["README.md", "stack.txt"],
   "/home/mohamed/projects/alomera": ["README.md", "stack.txt"],
@@ -71,6 +83,32 @@ const files: Record<string, string[]> = {
   "/home/mohamed/skills.txt": terminalResponses.skills,
   "/home/mohamed/contact.txt": terminalResponses.contact,
   "/home/mohamed/resume.txt": terminalResponses.resume,
+  "/home/mohamed/projects/nabrix/README.md": [
+    "Nabrix",
+    "AI restaurant analytics SaaS: POS sync, live dashboards, reports, forecasts, and a bilingual assistant.",
+  ],
+  "/home/mohamed/projects/nabrix/stack.txt": [
+    "Next.js, TypeScript, AI assistant, analytics dashboards, Arabic/English",
+  ],
+  "/home/mohamed/projects/wingital/README.md": [
+    "Wingital",
+    "Arabic company site for an ERP, accounting, and digital services agency.",
+  ],
+  "/home/mohamed/projects/wingital/stack.txt": [
+    "Next.js, TypeScript, RTL, SEO, blog",
+  ],
+  "/home/mohamed/projects/shams-lifestyle/README.md": [
+    "Shams Lifestyle",
+    "Bilingual beauty and body-care storefront with cart, accounts, and multi-currency pricing.",
+  ],
+  "/home/mohamed/projects/shams-lifestyle/stack.txt": [
+    "Next.js, TypeScript, e-commerce, Arabic/English, RTL",
+  ],
+  "/home/mohamed/projects/milano-palace/README.md": [
+    "Milano Palace",
+    "Flowers and gifts brand site in Oman with collections, occasions, and branch info.",
+  ],
+  "/home/mohamed/projects/milano-palace/stack.txt": ["React, Vite, RTL, SEO"],
   "/home/mohamed/projects/auto-power/README.md": [
     "Auto Power",
     "Car dealership and CRM platform with listings, APIs, Docker, and CI/CD.",
@@ -108,27 +146,6 @@ const files: Record<string, string[]> = {
   "/home/mohamed/stack/devops.txt": [
     "Docker, Kubernetes, CI/CD, Nginx, AWS, Azure, Linux, Terraform",
   ],
-}
-
-const rightCardVariants: Variants = {
-  hidden: { opacity: 0, x: 46, scale: 0.98, filter: "blur(10px)" },
-  visible: {
-    opacity: 1,
-    x: 0,
-    scale: 1,
-    filter: "blur(0px)",
-    transition: { duration: 0.78, ease: "easeOut", delay: 0.34 },
-  },
-}
-
-const terminalLineVariants: Variants = {
-  hidden: { opacity: 0, x: 14, filter: "blur(6px)" },
-  visible: (index: number) => ({
-    opacity: 1,
-    x: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.48, ease: "easeOut", delay: 0.58 + index * 0.07 },
-  }),
 }
 
 function resolvePath(cwd: string, target = ".") {
@@ -179,7 +196,10 @@ function runShellCommand(command: string, cwd: string) {
     case "hostname":
       return { cwd, output: ["portfolio"] }
     case "ls": {
-      const targetPath = resolvePath(cwd, firstArg?.startsWith("-") ? "." : firstArg)
+      const targetPath = resolvePath(
+        cwd,
+        firstArg?.startsWith("-") ? "." : firstArg
+      )
       const entries = directories[targetPath]
 
       if (!entries) {
@@ -311,7 +331,10 @@ function LinuxWorkstation() {
     if (normalizedCommand === "clear") {
       setHistory([])
       setCommand("")
-      setCommandHistory((currentHistory) => [...currentHistory, normalizedCommand])
+      setCommandHistory((currentHistory) => [
+        ...currentHistory,
+        normalizedCommand,
+      ])
       setHistoryIndex(null)
       return
     }
@@ -326,7 +349,10 @@ function LinuxWorkstation() {
       },
     ])
     setCwd(result.cwd)
-    setCommandHistory((currentHistory) => [...currentHistory, normalizedCommand])
+    setCommandHistory((currentHistory) => [
+      ...currentHistory,
+      normalizedCommand,
+    ])
     setHistoryIndex(null)
     setCommand("")
   }
@@ -391,10 +417,7 @@ function LinuxWorkstation() {
   }
 
   return (
-    <motion.aside
-      className="relative min-h-[34rem] overflow-hidden border border-border/70 bg-background/20 font-mono text-xs text-muted-foreground backdrop-blur-xl lg:min-h-[39rem]"
-      variants={rightCardVariants}
-    >
+    <aside className="relative min-h-[34rem] overflow-hidden border border-border/70 bg-background/20 font-mono text-xs text-muted-foreground backdrop-blur-xl lg:min-h-[39rem]">
       <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklch,var(--border)_38%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklch,var(--border)_38%,transparent)_1px,transparent_1px)] bg-[size:42px_42px] opacity-35" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_68%_28%,color-mix(in_oklch,var(--primary)_18%,transparent),transparent_42%),linear-gradient(to_bottom,color-mix(in_oklch,var(--background)_18%,transparent),color-mix(in_oklch,var(--background)_86%,transparent))]" />
 
@@ -412,11 +435,7 @@ function LinuxWorkstation() {
       </div>
 
       <div className="relative grid gap-4 p-4">
-        <motion.div
-          className="border border-border/70 bg-background/35 p-4 backdrop-blur-xl"
-          custom={0}
-          variants={terminalLineVariants}
-        >
+        <div className="border border-border/70 bg-background/35 p-4 backdrop-blur-xl">
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-2 text-foreground">
               <TerminalWindow
@@ -443,69 +462,49 @@ function LinuxWorkstation() {
               React Next.js TypeScript Node.js NestJS Docker PostgreSQL SEO
             </p>
           </div>
-        </motion.div>
+        </div>
 
         <div className="grid gap-4 sm:grid-cols-[1fr_0.85fr]">
-          <motion.div
-            className="border border-border/70 bg-background/30 p-4 backdrop-blur-xl"
-            custom={1}
-            variants={terminalLineVariants}
-          >
+          <div className="border border-border/70 bg-background/30 p-4 backdrop-blur-xl">
             <div className="mb-3 flex items-center gap-2 text-foreground">
               <HardDrives weight="duotone" className="size-4 text-primary" />
               <span>profile.info</span>
             </div>
             <div className="space-y-2">
-              {profileFacts.map(([name, value], index) => (
-                <motion.div
+              {profileFacts.map(([name, value]) => (
+                <div
                   key={name}
                   className="grid grid-cols-[4.5rem_1fr] items-start gap-3 border-b border-border/50 pb-2 last:border-b-0 last:pb-0"
-                  initial={{ opacity: 0, x: 10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.42, delay: 0.85 + index * 0.08 }}
                 >
                   <span className="text-muted-foreground">{name}</span>
                   <span className="text-foreground">{value}</span>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            className="border border-border/70 bg-background/30 p-4 backdrop-blur-xl"
-            custom={2}
-            variants={terminalLineVariants}
-          >
+          <div className="border border-border/70 bg-background/30 p-4 backdrop-blur-xl">
             <div className="mb-3 text-foreground">skills.progress</div>
             <div className="space-y-3">
-              {skillProgress.map(([label, value], index) => (
+              {skillProgress.map(([label, value]) => (
                 <div key={label} className="space-y-1.5">
                   <div className="flex justify-between">
                     <span>{label}</span>
                     <span className="text-primary">{value}</span>
                   </div>
                   <div className="h-1.5 bg-muted">
-                    <motion.div
+                    <div
                       className="h-full bg-primary"
-                      initial={{ width: 0 }}
-                      animate={{ width: value }}
-                      transition={{
-                        duration: 0.75,
-                        delay: 0.98 + index * 0.08,
-                      }}
+                      style={{ width: value }}
                     />
                   </div>
                 </div>
               ))}
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        <motion.div
-          className="border border-border/70 bg-background/30 p-4 backdrop-blur-xl"
-          custom={3}
-          variants={terminalLineVariants}
-        >
+        <div className="border border-border/70 bg-background/30 p-4 backdrop-blur-xl">
           <div className="mb-3 flex items-center justify-between text-foreground">
             <span>interactive-shell</span>
             <span className="text-muted-foreground">type help</span>
@@ -543,9 +542,9 @@ function LinuxWorkstation() {
             />
             <div className="h-5 w-2 animate-pulse bg-primary" />
           </form>
-        </motion.div>
+        </div>
       </div>
-    </motion.aside>
+    </aside>
   )
 }
 

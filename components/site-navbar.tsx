@@ -9,10 +9,12 @@ import {
   TerminalWindow,
   X,
 } from "@phosphor-icons/react"
-import { AnimatePresence, motion } from "framer-motion"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useTheme } from "next-themes"
 
 import { useSplashReady } from "@/components/splash-ready"
+import { gsap, motionOk, useGSAP } from "@/lib/gsap"
 
 const navLinks = [
   { href: "#about", label: "~/About" },
@@ -28,8 +30,14 @@ function subscribeToHydration() {
 
 function SiteNavbar() {
   const isSplashReady = useSplashReady()
+  const pathname = usePathname()
+  const isHome = pathname === "/"
+  const headerRef = React.useRef<HTMLElement>(null)
+  const menuRef = React.useRef<HTMLDivElement>(null)
   const { resolvedTheme, setTheme } = useTheme()
-  const [activeHref, setActiveHref] = React.useState("#home")
+  const [activeHref, setActiveHref] = React.useState(
+    pathname.startsWith("/projects") ? "#projects" : "#home"
+  )
   const [isMenuOpen, setIsMenuOpen] = React.useState(false)
   const isMounted = React.useSyncExternalStore(
     subscribeToHydration,
@@ -103,6 +111,73 @@ function SiteNavbar() {
     return () => window.removeEventListener("keydown", handleKeyDown)
   }, [isMenuOpen])
 
+  /** Off the home page, section links point back to `/#section`. */
+  function resolveHref(href: string) {
+    if (isHome) {
+      return href
+    }
+
+    return href === "#home" ? "/" : `/${href}`
+  }
+
+  useGSAP(
+    () => {
+      if (!isSplashReady) {
+        return
+      }
+
+      const media = gsap.matchMedia()
+
+      media.add(motionOk, () => {
+        gsap
+          .timeline({ defaults: { ease: "power3.out" } })
+          .from(headerRef.current, {
+            autoAlpha: 0,
+            y: -18,
+            duration: 0.7,
+            delay: 0.15,
+          })
+          .from(
+            "[data-nav-link]",
+            { autoAlpha: 0, y: -6, duration: 0.4, stagger: 0.06 },
+            "-=0.4"
+          )
+      })
+
+      return () => media.revert()
+    },
+    { scope: headerRef, dependencies: [isSplashReady] }
+  )
+
+  useGSAP(
+    () => {
+      if (!isMenuOpen || !menuRef.current) {
+        return
+      }
+
+      const media = gsap.matchMedia()
+
+      media.add(motionOk, () => {
+        gsap
+          .timeline({ defaults: { ease: "power3.out" } })
+          .from(menuRef.current, {
+            autoAlpha: 0,
+            y: -8,
+            scale: 0.98,
+            duration: 0.28,
+          })
+          .from(
+            "[data-menu-link]",
+            { autoAlpha: 0, x: -12, duration: 0.24, stagger: 0.035 },
+            0.04
+          )
+      })
+
+      return () => media.revert()
+    },
+    { scope: menuRef, dependencies: [isMenuOpen] }
+  )
+
   function toggleTheme() {
     setTheme(resolvedTheme === "dark" ? "light" : "dark")
   }
@@ -111,6 +186,7 @@ function SiteNavbar() {
     const href = event.currentTarget.getAttribute("href")
 
     if (!href?.startsWith("#")) {
+      setIsMenuOpen(false)
       return
     }
 
@@ -142,23 +218,14 @@ function SiteNavbar() {
   }
 
   return (
-    <motion.header
-      className="sticky top-2 z-40 px-3 sm:top-4 sm:px-4"
-      initial={{ opacity: 0, y: -18, filter: "blur(8px)" }}
-      animate={
-        isSplashReady
-          ? { opacity: 1, y: 0, filter: "blur(0px)" }
-          : { opacity: 0, y: -18, filter: "blur(8px)" }
-      }
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-    >
-      <motion.nav
+    <header ref={headerRef} className="sticky top-2 z-40 px-3 sm:top-4 sm:px-4">
+      <nav
         aria-label="Main navigation"
         className="relative mx-auto max-w-7xl border border-border/50 bg-background/92 shadow-[0_18px_70px_color-mix(in_oklch,var(--foreground)_7%,transparent)] backdrop-blur-xl"
       >
         <div className="grid min-h-12 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-3 py-2 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
-          <a
-            href="#home"
+          <Link
+            href={resolveHref("#home")}
             onClick={handleNavClick}
             className="group flex min-w-0 items-center gap-2 font-mono text-sm font-semibold tracking-tight text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             aria-current={activeHref === "#home" ? "page" : undefined}
@@ -169,29 +236,21 @@ function SiteNavbar() {
             <span className="min-w-0 truncate">
               <span className="text-primary">~/</span>elgedawy
             </span>
-          </a>
+          </Link>
 
           <div className="hidden items-center gap-5 lg:flex">
-            {navLinks.map((link, index) => {
+            {navLinks.map((link) => {
               const isActive = activeHref === link.href
 
               return (
-                <motion.a
+                <Link
                   key={link.href}
-                  href={link.href}
+                  href={resolveHref(link.href)}
                   onClick={handleNavClick}
                   aria-current={isActive ? "page" : undefined}
-                  className="group relative isolate font-mono text-xs text-muted-foreground outline-none transition-colors duration-200 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[active=true]:text-foreground"
+                  data-nav-link
+                  className="group relative isolate font-mono text-xs text-muted-foreground transition-[color,translate] duration-200 outline-none hover:-translate-y-0.5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[active=true]:text-foreground"
                   data-active={isActive}
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={
-                    isSplashReady
-                      ? { opacity: 1, y: 0 }
-                      : { opacity: 0, y: -6 }
-                  }
-                  whileHover={{ y: -2, transition: { duration: 0.18 } }}
-                  whileTap={{ scale: 0.97, transition: { duration: 0.12 } }}
-                  transition={{ duration: 0.4, delay: 0.28 + index * 0.06 }}
                 >
                   <span
                     aria-hidden
@@ -202,7 +261,7 @@ function SiteNavbar() {
                     aria-hidden
                     className="absolute right-0 -bottom-0.5 left-0 h-px origin-left scale-x-0 bg-linear-to-r from-primary via-foreground/70 to-transparent transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 group-data-[active=true]:scale-x-100"
                   />
-                </motion.a>
+                </Link>
               )
             })}
           </div>
@@ -266,79 +325,69 @@ function SiteNavbar() {
           </div>
         </div>
 
-        <AnimatePresence>
-          {isMenuOpen ? (
-            <motion.div
-              initial={{ opacity: 0, y: -8, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.98 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute top-[calc(100%+0.5rem)] right-0 left-0 overflow-hidden border border-border/50 bg-background/96 shadow-[0_24px_80px_color-mix(in_oklch,var(--foreground)_12%,transparent)] backdrop-blur-xl lg:hidden"
-            >
-              <div className="space-y-3 px-3 pt-3 pb-4">
-                <div className="flex min-w-0 items-center gap-2 border border-border/45 bg-muted/10 px-3 py-2 font-mono text-xs text-muted-foreground">
-                  <span className="text-primary">mohamed@portfolio</span>
-                  <span className="text-muted-foreground/45">:</span>
-                  <span className="min-w-0 truncate">{activeLabel}</span>
-                  <span className="text-primary">$</span>
-                </div>
-
-                <div className="grid gap-1.5 sm:grid-cols-2">
-                  {navLinks.map((link, index) => {
-                    const isActive = activeHref === link.href
-
-                    return (
-                      <motion.a
-                        key={link.href}
-                        href={link.href}
-                        onClick={handleNavClick}
-                        aria-current={isActive ? "page" : undefined}
-                        data-active={isActive}
-                        className="group flex min-h-10 items-center justify-between gap-3 border border-transparent px-3 py-2 font-mono text-xs text-muted-foreground transition-[color,background-color,border-color] duration-200 hover:bg-primary/8 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none data-[active=true]:border-primary/20 data-[active=true]:bg-primary/10 data-[active=true]:text-foreground dark:data-[active=true]:bg-primary/16"
-                        initial={{ opacity: 0, x: -12 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{
-                          duration: 0.24,
-                          delay: 0.04 + index * 0.035,
-                        }}
-                      >
-                        <span className="flex min-w-0 items-center gap-2">
-                          <span className="text-primary">
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-                          <span className="min-w-0 truncate">
-                            cd {link.label}
-                          </span>
-                        </span>
-                        <span
-                          aria-hidden
-                          className="h-px w-7 origin-left scale-x-0 bg-primary transition-transform duration-200 group-hover:scale-x-100 group-data-[active=true]:scale-x-100"
-                        />
-                      </motion.a>
-                    )
-                  })}
-                </div>
-
-                <a
-                  href="/mohamed-elgedawy-fullStack.pdf"
-                  download="mohamed-elgedawy-fullStack.pdf"
-                  className="group flex min-h-10 items-center justify-between gap-3 border-t border-border/45 pt-3 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
-                >
-                  <span className="min-w-0 truncate">
-                    <span className="text-primary">$</span> cat{" "}
-                    <span className="text-primary">~/resume.pdf</span>
-                  </span>
-                  <DownloadSimple
-                    weight="bold"
-                    className="size-3.5 shrink-0 text-primary transition-transform duration-200 group-hover:translate-y-0.5"
-                  />
-                </a>
+        {isMenuOpen ? (
+          <div
+            ref={menuRef}
+            className="absolute top-[calc(100%+0.5rem)] right-0 left-0 overflow-hidden border border-border/50 bg-background/96 shadow-[0_24px_80px_color-mix(in_oklch,var(--foreground)_12%,transparent)] backdrop-blur-xl lg:hidden"
+          >
+            <div className="space-y-3 px-3 pt-3 pb-4">
+              <div className="flex min-w-0 items-center gap-2 border border-border/45 bg-muted/10 px-3 py-2 font-mono text-xs text-muted-foreground">
+                <span className="text-primary">mohamed@portfolio</span>
+                <span className="text-muted-foreground/45">:</span>
+                <span className="min-w-0 truncate">{activeLabel}</span>
+                <span className="text-primary">$</span>
               </div>
-            </motion.div>
-          ) : null}
-        </AnimatePresence>
-      </motion.nav>
-    </motion.header>
+
+              <div className="grid gap-1.5 sm:grid-cols-2">
+                {navLinks.map((link, index) => {
+                  const isActive = activeHref === link.href
+
+                  return (
+                    <Link
+                      key={link.href}
+                      href={resolveHref(link.href)}
+                      onClick={handleNavClick}
+                      aria-current={isActive ? "page" : undefined}
+                      data-active={isActive}
+                      data-menu-link
+                      className="group flex min-h-10 items-center justify-between gap-3 border border-transparent px-3 py-2 font-mono text-xs text-muted-foreground transition-[color,background-color,border-color] duration-200 hover:bg-primary/8 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none data-[active=true]:border-primary/20 data-[active=true]:bg-primary/10 data-[active=true]:text-foreground dark:data-[active=true]:bg-primary/16"
+                    >
+                      <span className="flex min-w-0 items-center gap-2">
+                        <span className="text-primary">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <span className="min-w-0 truncate">
+                          cd {link.label}
+                        </span>
+                      </span>
+                      <span
+                        aria-hidden
+                        className="h-px w-7 origin-left scale-x-0 bg-primary transition-transform duration-200 group-hover:scale-x-100 group-data-[active=true]:scale-x-100"
+                      />
+                    </Link>
+                  )
+                })}
+              </div>
+
+              <a
+                href="/mohamed-elgedawy-fullStack.pdf"
+                download="mohamed-elgedawy-fullStack.pdf"
+                className="group flex min-h-10 items-center justify-between gap-3 border-t border-border/45 pt-3 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+              >
+                <span className="min-w-0 truncate">
+                  <span className="text-primary">$</span> cat{" "}
+                  <span className="text-primary">~/resume.pdf</span>
+                </span>
+                <DownloadSimple
+                  weight="bold"
+                  className="size-3.5 shrink-0 text-primary transition-transform duration-200 group-hover:translate-y-0.5"
+                />
+              </a>
+            </div>
+          </div>
+        ) : null}
+      </nav>
+    </header>
   )
 }
 

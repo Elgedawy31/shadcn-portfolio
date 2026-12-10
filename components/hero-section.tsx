@@ -11,7 +11,6 @@ import {
   PlugsConnected,
 } from "@phosphor-icons/react"
 import type { Icon } from "@phosphor-icons/react"
-import { motion, useReducedMotion, type Variants } from "framer-motion"
 
 import { LinuxWorkstation } from "@/components/linux-workstation"
 import { useSplashReady } from "@/components/splash-ready"
@@ -42,7 +41,7 @@ const metrics: readonly {
   gridClass: string
 }[] = [
   {
-    value: "3+",
+    value: "4+",
     label: "Years in production",
     hint: "Shipping full-stack & cloud-backed apps end to end.",
     Icon: Briefcase,
@@ -71,63 +70,6 @@ const metrics: readonly {
     gridClass: "sm:col-span-2 lg:col-span-7 lg:col-start-6 lg:row-start-2",
   },
 ]
-
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      delayChildren: 0.25,
-      staggerChildren: 0.09,
-    },
-  },
-}
-
-const leftPanelVariants: Variants = {
-  hidden: { opacity: 0, x: -46, filter: "blur(10px)" },
-  visible: {
-    opacity: 1,
-    x: 0,
-    filter: "blur(0px)",
-    transition: {
-      duration: 0.75,
-      ease: "easeOut",
-      staggerChildren: 0.1,
-      delayChildren: 0.18,
-    },
-  },
-}
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, x: -18, filter: "blur(8px)" },
-  visible: {
-    opacity: 1,
-    x: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.65, ease: "easeOut" },
-  },
-}
-
-const headerVariants: Variants = {
-  hidden: { opacity: 0, x: -18, filter: "blur(8px)" },
-  visible: {
-    opacity: 1,
-    x: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.65, ease: "easeOut" },
-  },
-}
-
-const topCardVariants: Variants = {
-  hidden: { opacity: 0, y: -28, scale: 0.98, filter: "blur(8px)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    filter: "blur(0px)",
-    transition: { duration: 0.62, ease: "easeOut" },
-  },
-}
 
 function TypewriterTitle({ isActive }: { isActive: boolean }) {
   const [roleIndex, setRoleIndex] = React.useState(0)
@@ -188,160 +130,93 @@ function TypewriterTitle({ isActive }: { isActive: boolean }) {
 
 function HeroSection() {
   const isSplashReady = useSplashReady()
-  const reduceMotion = useReducedMotion()
 
   return (
     <section className="mx-auto flex w-full max-w-7xl flex-col justify-center px-4 py-16 sm:py-20">
-      <motion.div
-        className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_34rem] lg:items-center xl:grid-cols-[minmax(0,1fr)_38rem]"
-        variants={containerVariants}
-        initial="hidden"
-        animate={isSplashReady ? "visible" : "hidden"}
-      >
-        <motion.div className="min-w-0 space-y-8" variants={leftPanelVariants}>
-          <motion.div
-            className="inline-flex items-center gap-2 border border-border/70 bg-transparent px-3 py-2 font-mono text-xs text-muted-foreground backdrop-blur-xl"
-            variants={itemVariants}
-          >
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_34rem] lg:items-center xl:grid-cols-[minmax(0,1fr)_38rem]">
+        <div className="min-w-0 space-y-8">
+          <div className="inline-flex items-center gap-2 border border-border/70 bg-transparent px-3 py-2 font-mono text-xs text-muted-foreground backdrop-blur-xl">
             <span className="size-2 bg-primary" />
             <span>~/home/mohamed/portfolio</span>
-          </motion.div>
+          </div>
 
-          <motion.div
-            className="max-w-4xl space-y-5"
-            variants={containerVariants}
-          >
-            <motion.p
-              className="flex items-center gap-2.5 font-mono text-xl text-primary"
-              variants={itemVariants}
-            >
-              <motion.span
+          <div className="max-w-4xl space-y-5">
+            <p className="flex items-center gap-2.5 font-mono text-xl text-primary">
+              <span
                 aria-hidden
                 className="inline-flex shrink-0 origin-[70%_85%]"
-                animate={
-                  reduceMotion
-                    ? undefined
-                    : { rotate: [0, 16, -12, 14, -10, 8, 0] }
-                }
-                transition={{
-                  duration: 2.5,
-                  repeat: Infinity,
-                  repeatDelay: 1,
-                  ease: "easeInOut",
-                }}
               >
                 <HandWaving
                   weight="regular"
                   className="size-5 text-primary sm:size-8"
                 />
-              </motion.span>
+              </span>
               <span>Hey, I&apos;m</span>
-            </motion.p>
+            </p>
             <div className="space-y-3">
-              <motion.h1
-                className="max-w-3xl font-heading text-4xl leading-none font-semibold text-balance sm:text-5xl lg:text-6xl"
-                variants={itemVariants}
-              >
+              <h1 className="max-w-3xl font-heading text-5xl leading-[0.95] font-semibold tracking-[-0.035em] text-balance sm:text-6xl lg:text-7xl">
                 Mohamed Elgedawy
-              </motion.h1>
-              <motion.p
-                className="max-w-3xl text-lg leading-8 font-medium text-balance text-muted-foreground sm:text-xl"
-                variants={itemVariants}
-              >
+              </h1>
+              <p className="max-w-3xl text-lg leading-8 font-medium text-balance text-muted-foreground sm:text-xl">
                 <TypewriterTitle isActive={isSplashReady} />
-              </motion.p>
+              </p>
             </div>
-            <motion.p
-              className="max-w-2xl text-base leading-8 text-pretty text-muted-foreground sm:text-lg"
-              variants={itemVariants}
-            >
+            <p className="max-w-2xl text-base leading-8 text-pretty text-muted-foreground sm:text-lg">
               I design and ship production-ready applications across frontend,
               backend, full-stack, and DevOps workflows with a focus on
               performance, SEO, and scalable architecture.
-            </motion.p>
-          </motion.div>
+            </p>
+          </div>
 
-          <motion.div
-            className="flex flex-wrap items-center gap-3"
-            variants={itemVariants}
-          >
-            <motion.div>
-              <Button asChild size="lg" className="h-10 px-4">
-                <a href="#contact">
-                  <PaperPlaneTilt weight="bold" className="size-4" />
-                  Let&apos;s talk
-                </a>
-              </Button>
-            </motion.div>
-            <motion.div>
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="h-10 border-border/70 bg-transparent px-4 backdrop-blur-xl"
+          <div className="flex flex-wrap items-center gap-3">
+            <Button asChild size="lg" className="h-10 px-4">
+              <a href="#contact">
+                <PaperPlaneTilt weight="bold" className="size-4" />
+                Let&apos;s talk
+              </a>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="h-10 border-border/70 bg-transparent px-4 backdrop-blur-xl"
+            >
+              <a
+                href="https://github.com/Elgedawy31"
+                target="_blank"
+                rel="noreferrer"
               >
-                <a
-                  href="https://github.com/Elgedawy31"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  View GitHub
-                  <ArrowUpRight weight="bold" className="size-4" />
-                </a>
-              </Button>
-            </motion.div>
-          </motion.div>
+                View GitHub
+                <ArrowUpRight weight="bold" className="size-4" />
+              </a>
+            </Button>
+          </div>
 
-          <motion.div
-            className="flex flex-wrap gap-2"
-            variants={containerVariants}
-          >
+          <div className="flex flex-wrap gap-2">
             {stackItems.map((item) => (
-              <motion.span
+              <span
                 key={item}
-                variants={itemVariants}
-                whileHover={
-                  reduceMotion
-                    ? undefined
-                    : {
-                        y: -2,
-                        scale: 1.03,
-                        transition: {
-                          type: "spring",
-                          stiffness: 420,
-                          damping: 24,
-                        },
-                      }
-                }
-                whileTap={reduceMotion ? undefined : { scale: 0.98 }}
-                className="group relative inline-flex cursor-default overflow-hidden border border-border/60 bg-muted/15 px-3.5 py-2 font-mono text-xs text-muted-foreground shadow-sm backdrop-blur-sm transition-[border-color,background-color,color,box-shadow] duration-300 ease-out select-none hover:translate-1 hover:border-primary/45 hover:bg-primary/8 hover:text-foreground hover:shadow-md motion-reduce:transition-colors"
+                className="group relative inline-flex cursor-default overflow-hidden border border-border/60 bg-muted/15 px-3.5 py-2 font-mono text-xs text-muted-foreground shadow-sm backdrop-blur-sm transition-[border-color,background-color,color,box-shadow,translate] duration-300 ease-out select-none hover:-translate-y-0.5 hover:border-primary/45 hover:bg-primary/8 hover:text-foreground hover:shadow-md motion-reduce:transition-colors"
               >
                 <span
                   aria-hidden
                   className="pointer-events-none absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-primary/20 to-transparent transition-transform duration-900 ease-out group-hover:translate-x-full motion-reduce:hidden"
                 />
                 <span className="relative z-10">{item}</span>
-              </motion.span>
+              </span>
             ))}
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
         <LinuxWorkstation />
-      </motion.div>
+      </div>
 
-      <motion.div
+      <div
         id="about"
         aria-labelledby="work-heading"
         className="mt-14 space-y-8 sm:space-y-10"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView={isSplashReady ? "visible" : "hidden"}
-        viewport={{ once: true, amount: 0.18 }}
       >
-        <motion.div
-          className="max-w-3xl space-y-6 border-t border-border/70 pt-8 sm:pt-10"
-          variants={headerVariants}
-        >
+        <div className="max-w-3xl space-y-6 border-t border-border/70 pt-8 sm:pt-10">
           <div className="flex items-center gap-4">
             <span className="shrink-0 font-mono text-[0.65rem] font-medium tracking-[0.22em] text-muted-foreground uppercase">
               Snapshot
@@ -365,12 +240,9 @@ function HeroSection() {
               </p>
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          variants={itemVariants}
-          className="relative overflow-hidden rounded-2xl border border-border/50 bg-linear-to-br from-muted/40 via-background/80 to-background p-px shadow-[0_1px_0_0_oklch(1_0_0/6%)_inset] backdrop-blur-xl dark:shadow-[0_1px_0_0_oklch(1_0_0/8%)_inset]"
-        >
+        <div className="relative overflow-hidden rounded-2xl border border-border/50 bg-linear-to-br from-muted/40 via-background/80 to-background p-px shadow-[0_1px_0_0_oklch(1_0_0/6%)_inset] backdrop-blur-xl dark:shadow-[0_1px_0_0_oklch(1_0_0/8%)_inset]">
           <div
             aria-hidden
             className="pointer-events-none absolute top-0 -left-24 size-72 rounded-full bg-primary/12 blur-3xl"
@@ -381,24 +253,9 @@ function HeroSection() {
           />
           <div className="relative grid auto-rows-fr gap-px rounded-[calc(var(--radius-2xl)-1px)] bg-border/55 p-px sm:grid-cols-2 lg:grid-cols-12 lg:grid-rows-2">
             {metrics.map(
-              ({ value, label, hint, Icon, featured, gridClass }, index) => (
-                <motion.div
+              ({ value, label, hint, Icon, featured, gridClass }) => (
+                <div
                   key={label}
-                  variants={topCardVariants}
-                  transition={{ delay: 0.68 + index * 0.08 }}
-                  whileHover={
-                    reduceMotion
-                      ? undefined
-                      : {
-                          y: -2,
-                          transition: {
-                            type: "spring",
-                            stiffness: 420,
-                            damping: 28,
-                          },
-                        }
-                  }
-                  whileTap={reduceMotion ? undefined : { scale: 0.995 }}
                   className={`group relative flex min-h-[9.5rem] cursor-default flex-col justify-between overflow-hidden bg-background/90 p-5 sm:min-h-0 sm:p-6 lg:min-h-[10.5rem] ${gridClass} ${
                     featured ? "sm:flex-row sm:items-stretch sm:gap-8" : ""
                   }`}
@@ -455,12 +312,12 @@ function HeroSection() {
                       </p>
                     </div>
                   ) : null}
-                </motion.div>
+                </div>
               )
             )}
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </section>
   )
 }

@@ -7,45 +7,14 @@ import {
   CircleNotch,
   EnvelopeSimple,
 } from "@phosphor-icons/react"
-import { AnimatePresence, motion, type Variants } from "framer-motion"
 
-import { useSplashReady } from "@/components/splash-ready"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { CONTACT_EMAIL, socialProfileLinks } from "@/lib/contact-links"
 
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { delayChildren: 0.08, staggerChildren: 0.06 },
-  },
-}
-
-const headerVariants: Variants = {
-  hidden: { opacity: 0, y: 28, filter: "blur(8px)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.65, ease: "easeOut" },
-  },
-}
-
-const columnVariants: Variants = {
-  hidden: { opacity: 0, x: 28, filter: "blur(8px)" },
-  visible: {
-    opacity: 1,
-    x: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.65, ease: "easeOut" },
-  },
-}
-
 function ContactSection() {
-  const isSplashReady = useSplashReady()
   const id = React.useId()
   const nameId = `${id}-name`
   const emailId = `${id}-email`
@@ -114,36 +83,24 @@ function ContactSection() {
       aria-labelledby="contact-heading"
       className="mx-auto w-full max-w-7xl border-t border-border/70 px-4 py-16 sm:py-20"
     >
-      <AnimatePresence>
-        {toastMessage ? (
-          <motion.div
-            role="status"
-            aria-live="polite"
-            initial={{ opacity: 0, y: 18, scale: 0.98, filter: "blur(8px)" }}
-            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-            exit={{ opacity: 0, y: 18, scale: 0.98, filter: "blur(8px)" }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed right-4 bottom-4 z-50 flex max-w-[calc(100vw-2rem)] items-start gap-3 border border-primary/25 bg-background/96 px-4 py-3 shadow-[0_24px_80px_color-mix(in_oklch,var(--foreground)_16%,transparent)] backdrop-blur-xl sm:right-6 sm:bottom-6 sm:max-w-sm"
-          >
-            <CheckCircle
-              weight="duotone"
-              className="mt-0.5 size-5 shrink-0 text-primary"
-              aria-hidden
-            />
-            <span className="min-w-0 font-mono text-xs leading-relaxed text-foreground">
-              {toastMessage}
-            </span>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-      <motion.div
-        className="space-y-12 sm:space-y-14"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView={isSplashReady ? "visible" : "hidden"}
-        viewport={{ once: true, amount: 0.18 }}
-      >
-        <motion.div className="max-w-3xl space-y-6" variants={headerVariants}>
+      {toastMessage ? (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed right-4 bottom-4 z-50 flex max-w-[calc(100vw-2rem)] animate-in items-start gap-3 border border-primary/25 bg-background/96 px-4 py-3 shadow-[0_24px_80px_color-mix(in_oklch,var(--foreground)_16%,transparent)] backdrop-blur-xl duration-300 fade-in slide-in-from-bottom-4 sm:right-6 sm:bottom-6 sm:max-w-sm"
+        >
+          <CheckCircle
+            weight="duotone"
+            className="mt-0.5 size-5 shrink-0 text-primary"
+            aria-hidden
+          />
+          <span className="min-w-0 font-mono text-xs leading-relaxed text-foreground">
+            {toastMessage}
+          </span>
+        </div>
+      ) : null}
+      <div className="space-y-12 sm:space-y-14">
+        <div className="max-w-3xl space-y-6">
           <div className="flex items-center gap-4">
             <span className="shrink-0 font-mono text-[0.65rem] font-medium tracking-[0.22em] text-muted-foreground uppercase">
               Open channels
@@ -168,13 +125,10 @@ function ContactSection() {
               </p>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         <div className="grid gap-10 border-t border-border/50 pt-10 lg:grid-cols-12 lg:gap-12 lg:pt-12">
-          <motion.div
-            variants={columnVariants}
-            className="flex flex-col gap-8 lg:sticky lg:top-24 lg:col-span-4 lg:self-start xl:top-28"
-          >
+          <div className="flex flex-col gap-8 lg:sticky lg:top-24 lg:col-span-4 lg:self-start xl:top-28">
             <div className="space-y-4">
               <p className="font-mono text-[0.65rem] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                 Direct
@@ -254,12 +208,9 @@ function ContactSection() {
                 })}
               </nav>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            variants={columnVariants}
-            className="min-w-0 lg:col-span-8"
-          >
+          <div className="min-w-0 lg:col-span-8">
             <form
               onSubmit={(e) => {
                 void handleSubmit(e)
@@ -296,11 +247,11 @@ function ContactSection() {
                     name="name"
                     autoComplete="name"
                     value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Your name"
-                  className="h-9 sm:text-sm"
-                  disabled={pending}
-                />
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Your name"
+                    className="h-9 sm:text-sm"
+                    disabled={pending}
+                  />
                 </div>
                 <div className="space-y-2 sm:col-span-1">
                   <Label
@@ -316,11 +267,11 @@ function ContactSection() {
                     autoComplete="email"
                     inputMode="email"
                     value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@company.com"
-                  className="h-9 sm:text-sm"
-                  disabled={pending}
-                />
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@company.com"
+                    className="h-9 sm:text-sm"
+                    disabled={pending}
+                  />
                 </div>
               </div>
 
@@ -374,9 +325,9 @@ function ContactSection() {
                 </Button>
               </div>
             </form>
-          </motion.div>
+          </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   )
 }
